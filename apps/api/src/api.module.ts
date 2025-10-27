@@ -3,14 +3,15 @@ import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 
 import { CoreModule } from '@libs/shared/core';
 
-import { AuthGuard } from './components/guards';
+import { ComponentsModule } from './components/components.module';
+import { AuthGuard, RolesGuard } from './components/guards';
 import { HttpExceptionFilter } from './components/interceptor/http-exception.filter';
 import { LoggingInterceptor } from './components/interceptor/request-logger.interceptor';
 import { validationExceptionFilter } from './components/interceptor/validation-exception.filter';
 import { UserModule } from './user/user.module';
 
 @Module({
-  imports: [CoreModule, UserModule],
+  imports: [CoreModule, ComponentsModule, UserModule],
   providers: [
     {
       provide: APP_FILTER,
@@ -36,6 +37,10 @@ import { UserModule } from './user/user.module';
     {
       provide: APP_GUARD,
       useClass: AuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: RolesGuard,
     },
   ],
 })
