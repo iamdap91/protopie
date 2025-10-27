@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/protopie_assignment/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": false,
+    "tsConfigPath": "apps/protopie_assignment/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/protopie_assignment",
+  "projects": {
+    "api": {
+      "type": "application",
+      "root": "apps/api",
+      "entryFile": "main",
+      "sourceRoot": "apps/api/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/api/tsconfig.app.json"
+      }
+    },
+    "infra/postgres": {
+      "type": "library",
+      "root": "libs/infra/postgres",
+      "entryFile": "index",
+      "sourceRoot": "libs/infra/postgres/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/infra/postgres/tsconfig.lib.json"
+      }
+    },
+    "infra/redis": {
+      "type": "library",
+      "root": "libs/infra/redis",
+      "entryFile": "index",
+      "sourceRoot": "libs/infra/redis/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/infra/redis/tsconfig.lib.json"
+      }
+    },
+    "shared/config": {
+      "type": "library",
+      "root": "libs/shared/config",
+      "entryFile": "index",
+      "sourceRoot": "libs/shared/config/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/shared/config/tsconfig.lib.json"
+      }
+    },
+    "shared/core": {
+      "type": "library",
+      "root": "libs/shared/core",
+      "entryFile": "index",
+      "sourceRoot": "libs/shared/core/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/shared/core/tsconfig.lib.json"
+      }
+    }
+  }
+}

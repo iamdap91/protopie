@@ -1,0 +1,43 @@
+version: "3.8"
+
+networks:
+  network:
+
+services:
+  redis:
+    image: redis:8.0-M03-alpine
+    networks:
+      - network
+    ports:
+      - 6379:6379
+
+  postgres:
+    image: timescale/timescaledb:latest-pg17
+    shm_size: 2048mb
+    env_file:
+      - .env
+    environment:
+      # USER_NAME: postgres
+      POSTGRES_PASSWORD: $POSTGRES_PASSWORD
+    ports:
+      - 5432:5432
+    command: [ "postgres", "-c", "max_locks_per_transaction=1024" ]
+
+  adminer:
+    image: adminer
+    ports:
+      - 8080:8080
+
+  api:
+    build:
+      context: .
+      dockerfile: ./tools/Dockerfile
+      args:
+        APP_NAME: api
+    image: api
+    networks:
+      network:
+    env_file:
+      - .env
+    ports:
+      - "3002:3002"
