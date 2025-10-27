@@ -13,7 +13,7 @@ export class RootController {
    * 사용자 가입
    */
   @Post('signup')
-  async signUp() {}
+  async signUp(): Promise<void> {}
 
   /**
    * 로그인

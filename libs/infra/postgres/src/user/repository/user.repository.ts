@@ -1,7 +1,9 @@
-import { EntityManager } from 'typeorm';
 import { Injectable } from '@nestjs/common';
-import { User } from '../entity';
 import { InjectEntityManager } from '@nestjs/typeorm';
+
+import { EntityManager } from 'typeorm';
+
+import { User } from '../entity';
 
 @Injectable()
 export class UserRepository {

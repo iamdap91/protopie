@@ -1,14 +1,16 @@
 import { Entity, Column } from 'typeorm';
+
 import { BaseEntity } from '../../base.entity';
+import { USER_ROLE } from '../constants';
 
 @Entity('users')
 export class User extends BaseEntity {
-  @Column({ unique: true })
+  @Column({ type: 'varchar', length: 255, unique: true })
   email: string;
 
-  @Column()
-  name: string;
-
-  @Column()
+  @Column({ type: 'varchar', length: 255 })
   password: string;
+
+  @Column({ type: 'varchar', length: 20, enum: USER_ROLE })
+  role: USER_ROLE;
 }
