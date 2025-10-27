@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Post, Put } from '@nestjs/common';
+import { Controller, Delete, Get, Put } from '@nestjs/common';
 
 @Controller('users')
 export class UserController {
