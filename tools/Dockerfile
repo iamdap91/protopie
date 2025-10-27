@@ -1,4 +1,4 @@
-FROM node:22.21.0-alpine as tsbuild
+FROM node:24.10.0-alpine as tsbuild
 
 ARG APP_NAME
 ENV APP_NAME=$APP_NAME
@@ -13,7 +13,7 @@ COPY apps ./apps
 COPY libs ./libs
 RUN npm run build ${APP_NAME}
 
-FROM node:22.21.0-alpine
+FROM node:24.10.0-alpine
 LABEL maintainer="3sam3 <iamdap91@gmail.com>"
 
 ARG APP_NAME

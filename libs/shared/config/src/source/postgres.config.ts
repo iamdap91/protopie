@@ -18,8 +18,6 @@ export default registerAs<TypeOrmModuleOptions>('DATABASE', () => {
     port: Number(POSTGRES_PORT) || 5432,
     username: POSTGRES_USER || 'postgres',
     password: POSTGRES_PASSWORD || 'admin_pwd',
-    database: POSTGRES_DATABASE || 'willog',
-    // synchronize: false,
-    // entities: ['@libs/infra/postgres/**/*.entity{.ts,.js}'],
+    database: POSTGRES_DATABASE || 'protopie',
   };
 });

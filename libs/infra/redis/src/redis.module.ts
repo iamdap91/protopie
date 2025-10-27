@@ -9,7 +9,7 @@ import { REDIS_TOKEN } from './token';
       provide: REDIS_TOKEN,
       inject: [RedisConfigService],
       useFactory: (config: RedisConfigService) => {
-        return new Redis(config.getConfig(REDIS_NAME.WILLOG));
+        return new Redis(config.getConfig(REDIS_NAME.PROTOPIE));
       },
     },
   ],

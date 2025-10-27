@@ -10,9 +10,9 @@ export enum NODE_ENV {
 }
 
 export enum DB_NAME {
-  WILLOG = 'willog',
+  PROTOPIE = 'protopie',
 }
 
 export enum REDIS_NAME {
-  WILLOG = 'WILLOG',
+  PROTOPIE = 'PROTOPIE',
 }
