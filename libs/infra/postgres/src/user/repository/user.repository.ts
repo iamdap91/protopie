@@ -12,6 +12,18 @@ export class UserRepository {
     private readonly em: EntityManager,
   ) {}
 
+  async findOneById(id: number) {
+    return await this.em.findOne(User, { where: { id } });
+  }
+
+  async updateOneById(id: number, data: Partial<User>) {
+    await this.em.update(User, id, data);
+  }
+
+  async deleteOneById(id: number) {
+    await this.em.delete(User, { where: { id } });
+  }
+
   async findOneByEmail(email: string): Promise<User | null> {
     return this.em.findOne(User, { where: { email } });
   }
