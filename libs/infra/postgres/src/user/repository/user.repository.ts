@@ -9,10 +9,14 @@ import { User } from '../entity';
 export class UserRepository {
   constructor(
     @InjectEntityManager()
-    private readonly entityManager: EntityManager,
+    private readonly em: EntityManager,
   ) {}
 
+  async findOneByEmail(email: string): Promise<User | null> {
+    return this.em.findOne(User, { where: { email } });
+  }
+
   async save(entity: User | User[]): Promise<User | User[]> {
-    return await this.entityManager.save(entity);
+    return await this.em.save(entity);
   }
 }

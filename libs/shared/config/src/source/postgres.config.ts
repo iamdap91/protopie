@@ -19,5 +19,6 @@ export default registerAs<TypeOrmModuleOptions>('DATABASE', () => {
     username: POSTGRES_USER || 'postgres',
     password: POSTGRES_PASSWORD || 'admin_pwd',
     database: POSTGRES_DATABASE || 'protopie',
+    synchronize: true,
   };
 });

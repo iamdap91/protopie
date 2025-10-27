@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
 
-import { SignUpBody } from '../dto';
+import { SignInBody, SignUpBody } from '../dto';
 import { SigninService, SignupService } from '../service';
 
 @Controller('')
@@ -27,7 +27,7 @@ export class RootController {
    * 로그인
    */
   @Post('signin')
-  async signIn() {
-    return this.signInService.exec();
+  async signIn(@Body() body: SignInBody) {
+    return this.signInService.exec(body);
   }
 }
