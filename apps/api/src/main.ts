@@ -19,6 +19,17 @@ async function bootstrap() {
     .setDescription('JWT 기반 인증 서비스 API 문서')
     .setVersion('1.0')
     .addTag('auth', '인증 관련 API')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        name: 'JWT',
+        description: 'JWT 토큰을 입력하세요',
+        in: 'header',
+      },
+      'access-token',
+    )
     .build();
 
   const document = SwaggerModule.createDocument(app, config);

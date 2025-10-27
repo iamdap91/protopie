@@ -1,9 +1,11 @@
 import { Controller, Delete, Get, Put } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { USER_ROLE } from '@libs/infra/postgres';
 
 import { Roles } from '../../components/decorators';
 
+@ApiBearerAuth('access-token')
 @Controller('users')
 export class UserController {
   constructor() {}
