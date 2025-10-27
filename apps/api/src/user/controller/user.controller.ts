@@ -3,7 +3,8 @@ import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { USER_ROLE } from '@libs/infra/postgres';
 
-import { Roles } from '../../components/decorators';
+import { JwtPayload } from '../../components/auth/';
+import { CurrentUser, Roles } from '../../components/decorators';
 import { ListOption, ListResponse } from '../../components/type';
 import { UpdateUserBody, UserResponse } from '../dto';
 import {
@@ -24,12 +25,19 @@ export class UserController {
   ) {}
 
   @Delete(':userId')
-  async deleteOne(@Param('userId') userId: string) {
+  async deleteOne(
+    @Param('userId') userId: string,
+    @CurrentUser() user: JwtPayload,
+  ) {
     await this.deleteUserService.exec(+userId);
   }
 
   @Put(':userId')
-  async updateOne(@Param('userId') userId: string, body: UpdateUserBody) {
+  async updateOne(
+    @Param('userId') userId: string,
+    body: UpdateUserBody,
+    @CurrentUser() user: JwtPayload,
+  ) {
     await this.updateUserService.exec(+userId, body);
   }
 
@@ -42,7 +50,11 @@ export class UserController {
   }
 
   @Get(':userId')
-  async findOne(@Param('userId') userId: string): Promise<UserResponse> {
+  async findOne(
+    @Param('userId') userId: string,
+    @CurrentUser() user: JwtPayload,
+  ): Promise<UserResponse> {
+    console.log(user);
     return await this.findOneUserService.exec(+userId);
   }
 }
