@@ -1,4 +1,5 @@
 import { registerAs } from '@nestjs/config';
+
 import { RedisOptions } from 'ioredis';
 
 export default registerAs<RedisOptions>('REDIS', () => {

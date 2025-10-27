@@ -1,7 +1,9 @@
-import { NestFactory } from '@nestjs/core';
-import { ApiModule } from './api.module';
-import { CommonConfigService } from '@libs/shared/config';
 import { ConsoleLogger, Logger } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+
+import { CommonConfigService } from '@libs/shared/config';
+
+import { ApiModule } from './api.module';
 import { ResponseInterceptor } from './components/interceptor/global/response.interceptor';
 
 async function bootstrap() {

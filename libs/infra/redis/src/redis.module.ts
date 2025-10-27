@@ -1,6 +1,8 @@
-import Redis from 'ioredis';
 import { Module } from '@nestjs/common';
+
 import { REDIS_NAME, RedisConfigService } from '@libs/shared/config';
+import Redis from 'ioredis';
+
 import { REDIS_TOKEN } from './token';
 
 @Module({

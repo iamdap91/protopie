@@ -1,8 +1,10 @@
-import { CommonRedisOptions, RedisOptions } from 'ioredis';
 import { Inject, Injectable } from '@nestjs/common';
 import { ConfigType } from '@nestjs/config';
-import redisConfig from '../source/redis.config';
+
+import { CommonRedisOptions, RedisOptions } from 'ioredis';
+
 import { REDIS_NAME } from '../constants';
+import redisConfig from '../source/redis.config';
 
 @Injectable()
 export class RedisConfigService {

@@ -1,9 +1,11 @@
 import { Module, ValidationPipe } from '@nestjs/common';
-import { CoreModule } from '@libs/shared/core';
 import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
-import { validationExceptionFilter } from './components/interceptor/validation-exception.filter';
+
+import { CoreModule } from '@libs/shared/core';
+
 import { HttpExceptionFilter } from './components/interceptor/http-exception.filter';
 import { LoggingInterceptor } from './components/interceptor/request-logger.interceptor';
+import { validationExceptionFilter } from './components/interceptor/validation-exception.filter';
 import { UserModule } from './user/user.module';
 
 @Module({

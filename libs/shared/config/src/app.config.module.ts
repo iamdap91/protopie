@@ -1,13 +1,14 @@
 import { Global, Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import redisConfig from './source/redis.config';
-import commonConfig from './source/common.config';
-import postgresConfig from './source/postgres.config';
+
 import {
   CommonConfigService,
   PostgresConfigService,
   RedisConfigService,
 } from './service';
+import commonConfig from './source/common.config';
+import postgresConfig from './source/postgres.config';
+import redisConfig from './source/redis.config';
 
 @Global()
 @Module({
