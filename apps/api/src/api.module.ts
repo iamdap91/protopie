@@ -4,9 +4,10 @@ import { APP_FILTER, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core';
 import { validationExceptionFilter } from './components/interceptor/validation-exception.filter';
 import { HttpExceptionFilter } from './components/interceptor/http-exception.filter';
 import { LoggingInterceptor } from './components/interceptor/request-logger.interceptor';
+import { UserModule } from './user/user.module';
 
 @Module({
-  imports: [CoreModule],
+  imports: [CoreModule, UserModule],
   providers: [
     {
       provide: APP_FILTER,
