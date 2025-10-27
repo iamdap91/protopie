@@ -5,6 +5,7 @@ import { UserPostgresModule } from '@libs/infra/postgres';
 import { RootController, UserController } from './controller';
 import {
   DeleteUserService,
+  FindManyUserService,
   FindOneUserService,
   SigninService,
   SignupService,
@@ -20,6 +21,7 @@ import {
     DeleteUserService,
     UpdateUserService,
     FindOneUserService,
+    FindManyUserService,
   ],
 })
 export class UserModule {}

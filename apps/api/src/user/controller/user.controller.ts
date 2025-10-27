@@ -1,12 +1,14 @@
-import { Controller, Delete, Get, Param, Put } from '@nestjs/common';
+import { Controller, Delete, Get, Param, Put, Query } from '@nestjs/common';
 import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { USER_ROLE } from '@libs/infra/postgres';
 
 import { Roles } from '../../components/decorators';
-import { UpdateUserBody } from '../dto';
+import { ListOption, ListResponse } from '../../components/type';
+import { UpdateUserBody, UserResponse } from '../dto';
 import {
   DeleteUserService,
+  FindManyUserService,
   FindOneUserService,
   UpdateUserService,
 } from '../service';
@@ -18,6 +20,7 @@ export class UserController {
     private readonly deleteUserService: DeleteUserService,
     private readonly updateUserService: UpdateUserService,
     private readonly findOneUserService: FindOneUserService,
+    private readonly findManyUserService: FindManyUserService,
   ) {}
 
   @Delete(':userId')
@@ -31,13 +34,15 @@ export class UserController {
   }
 
   @Get('')
-  @Roles(USER_ROLE.ADMIN) // Admin만 접근 가능
-  async findMany() {
-    return { status: 'ok' };
+  @Roles(USER_ROLE.ADMIN)
+  async findMany(
+    @Query() options: ListOption,
+  ): Promise<ListResponse<UserResponse>> {
+    return await this.findManyUserService.exec(options);
   }
 
   @Get(':userId')
-  async findOne(@Param('userId') userId: string) {
+  async findOne(@Param('userId') userId: string): Promise<UserResponse> {
     return await this.findOneUserService.exec(+userId);
   }
 }

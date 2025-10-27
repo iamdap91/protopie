@@ -20,7 +20,6 @@ export class RootController {
   /**
    * 사용자 가입
    */
-
   @Public()
   @Post('signup')
   async signUp(@Body() body: SignUpBody) {

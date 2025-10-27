@@ -12,6 +12,15 @@ export class UserRepository {
     private readonly em: EntityManager,
   ) {}
 
+  async list(skip: number, limit: number) {
+    const [total, items] = await Promise.all([
+      this.em.count(User, {}),
+      this.em.find(User, { skip, take: limit }),
+    ]);
+
+    return { total, items, skip, limit };
+  }
+
   async findOneById(id: number) {
     return await this.em.findOne(User, { where: { id } });
   }
