@@ -1,3 +1,4 @@
+import { plainToInstance } from 'class-transformer';
 import { Entity, Column } from 'typeorm';
 
 import { BaseEntity } from '../../base.entity';
@@ -13,4 +14,8 @@ export class User extends BaseEntity {
 
   @Column({ type: 'varchar', length: 20, enum: USER_ROLE })
   role: USER_ROLE;
+
+  static create(param: Partial<User>): User {
+    return plainToInstance(User, param);
+  }
 }
