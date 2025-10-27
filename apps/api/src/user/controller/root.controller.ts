@@ -1,8 +1,13 @@
 import { Controller, Get, Post } from '@nestjs/common';
 
+import { SigninService, SignupService } from '../service';
+
 @Controller('')
 export class RootController {
-  constructor() {}
+  constructor(
+    private readonly signUpService: SignupService,
+    private readonly signInService: SigninService,
+  ) {}
 
   @Get('health')
   async health() {
@@ -13,7 +18,7 @@ export class RootController {
    * 사용자 가입
    */
   @Post('signup')
-  async signUp(): Promise<void> {}
+  async signUp() {}
 
   /**
    * 로그인
