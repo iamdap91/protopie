@@ -30,7 +30,7 @@ export class UserRepository {
   }
 
   async deleteOneById(id: number) {
-    await this.em.delete(User, { where: { id } });
+    await this.em.delete(User, id);
   }
 
   async findOneByEmail(email: string): Promise<User | null> {

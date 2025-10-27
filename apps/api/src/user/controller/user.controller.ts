@@ -29,7 +29,7 @@ export class UserController {
     @Param('userId') userId: string,
     @CurrentUser() user: JwtPayload,
   ) {
-    await this.deleteUserService.exec(+userId);
+    await this.deleteUserService.exec(+userId, user);
   }
 
   @Put(':userId')
