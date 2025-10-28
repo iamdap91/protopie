@@ -11,7 +11,8 @@ This is a **NestJS monorepo** project using TypeScript, designed as a modular ba
 The project follows a **monorepo pattern** with apps and libs separation:
 
 - **apps/**: Contains application entry points
-  - `api/`: REST API application
+  - `api/`: REST API application with JWT-based authentication
+  - `consumer/`: Background job consumer application (BullMQ)
 - **libs/**: Contains reusable shared libraries
   - `infra/`: Infrastructure layer (database, cache)
   - `shared/`: Shared business logic and configuration
@@ -22,6 +23,9 @@ The project follows a **monorepo pattern** with apps and libs separation:
 - **Language**: TypeScript 5.x
 - **Database**: PostgreSQL (TimescaleDB) with TypeORM 0.3.x
 - **Cache**: Redis (ioredis 5.x)
+- **Queue**: BullMQ 5.x with Bull 4.x
+- **Authentication**: JWT (jsonwebtoken) with bcrypt for password hashing
+- **API Documentation**: Swagger (NestJS Swagger)
 - **Validation**: class-validator & class-transformer
 - **Build Tool**: NestJS CLI
 - **Container Runtime**: Docker & Docker Compose
@@ -32,16 +36,56 @@ The project follows a **monorepo pattern** with apps and libs separation:
 ### Applications (apps/)
 
 #### API Application (`apps/api/`)
-- **Entry Point**: `main.ts` - Bootstrap the NestJS application with global interceptors and configuration
-- **Module**: `api.module.ts` - Root module importing CoreModule with global filters, pipes, and interceptors
+- **Entry Point**: `main.ts` - Bootstrap the NestJS application with global interceptors and Swagger configuration
+- **Module**: `api.module.ts` - Root module importing CoreModule with global filters, pipes, guards, and interceptors
 - **Port**: Configurable via environment (default: 8080, container: 3002)
 - **Logger**: ConsoleLogger with JSON format enabled
+- **API Documentation**: Swagger UI available at `/api-docs`
+
+**Module Structure**:
+- **ComponentsModule** (`components/`): Global module for shared components
+  - **auth/**: JWT and hash services for authentication
+    - `JwtService`: Generates and verifies access/refresh tokens
+    - `HashService`: Bcrypt-based password hashing
+    - **interface/**: JwtPayload type definition
+  - **decorators/**: Custom decorators
+    - `@CurrentUser()`: Extract current user from request
+    - `@Public()`: Mark routes as public (bypass auth)
+    - `@Roles()`: Role-based access control
+  - **guards/**: Authentication and authorization
+    - `AuthGuard`: JWT token validation (globally applied)
+    - `RolesGuard`: Role-based access control (globally applied)
+  - **interceptor/**: Request/response handling
+    - `LoggingInterceptor`: HTTP request logging
+    - `HttpExceptionFilter`: Exception handling
+    - `validationExceptionFilter`: DTO validation errors
+    - **global/**: Global response formatting
+      - `ResponseInterceptor`: Wraps responses in ApiResponseDto
+      - `ApiResponseDto`: Standard response format
+  - **type/**: Common DTOs and types
+    - `ListOption`: Pagination and filtering options (skip, limit)
+    - `ListResponse<T>`: Paginated response format (items, total, skip, limit)
+
+- **UserModule** (`user/`): User domain module
+  - **controller/**: HTTP endpoints
+    - `RootController`: Public auth endpoints (signup, signin)
+    - `UserController`: Protected user endpoints (CRUD)
+  - **dto/**: Data transfer objects
+    - `SignupDto`, `SigninDto`: Authentication DTOs
+    - `UpdateUserDto`: User update DTO
+    - `UserResponse`: Response DTO with transformation from User entity (in common.ts)
+  - **service/**: Business logic
+    - `SignupService`, `SigninService`: Authentication logic
+    - `FindOneUserService`, `FindManyUserService`: User retrieval
+    - `UpdateUserService`, `DeleteUserService`: User modification
 
 **Global Components**:
 - **ResponseInterceptor**: Wraps all responses in `ApiResponseDto` format with `msg` and `data` fields
 - **LoggingInterceptor**: Logs all HTTP requests with method, URL, status code, user agent, and IP
 - **HttpExceptionFilter**: Catches all exceptions and formats error responses
 - **ValidationPipe**: Validates DTOs with class-validator and uses custom exception factory
+- **AuthGuard**: Validates JWT tokens on all routes (except `@Public()` decorated)
+- **RolesGuard**: Enforces role-based access control using `@Roles()` decorator
 
 **Response Format**:
 ```typescript
@@ -51,13 +95,44 @@ The project follows a **monorepo pattern** with apps and libs separation:
 }
 ```
 
+**Authentication Flow**:
+1. User signs up via POST `/signup` (public route)
+2. Password is hashed using bcrypt
+3. User signs in via POST `/signin` (public route)
+4. Access token (15m) and refresh token (7d) are returned
+5. Protected routes require Bearer token in Authorization header
+6. Role-based access control via `@Roles()` decorator
+
+#### Consumer Application (`apps/consumer/`)
+- **Entry Point**: `main.ts` - Bootstrap NestJS as a microservice for background job processing
+- **Module**: `consumer.module.ts` - Root module importing CoreModule
+- **Logger**: ConsoleLogger with JSON format enabled
+- **Purpose**: Process asynchronous jobs from BullMQ queues
+
+**Module Structure**:
+- **BaseConsumer** (`base.consumer.ts`): Base class for all consumers with common functionality
+  - Implements job lifecycle decorators: `@OnQueueActive()`, `@OnQueueFailed()`, `@OnQueueError()`
+  - Provides centralized logging for job execution
+- **UserModule** (`user/`): User domain consumers
+  - **service/**: Consumer services
+    - `RemoveUserConsumer`: Handles user deletion jobs from queue
+
+**Usage Pattern**:
+- Consumers process jobs from Redis-backed BullMQ queues
+- Jobs are added to queues from API services
+- Ideal for long-running tasks, batch processing, and async operations
+
 ### Libraries (libs/)
 
 #### Infrastructure Layer (`libs/infra/`)
 
 ##### PostgreSQL Module (`libs/infra/postgres/`)
-- **Base Entity**: `base.entity.ts` - Provides `id` (auto-increment) and `createdAt` (timestamp with timezone)
-- **User Module**: `user/` - Example domain entity with User entity and repository
+- **Base Entity**: `base.entity.ts` - Provides `id` (auto-increment), `createdAt`, and `updatedAt` (timestamp with timezone)
+- **User Module**: `user/` - User domain entity with User entity and repository
+  - **entity/**: User entity definition
+  - **repository/**: UserRepository for data access
+  - **interface/**: Type definitions
+  - **constants.ts**: USER_ROLE enum and other constants
 - **Repository Pattern**: Uses EntityManager injection for database operations
 - **Naming Strategy**: SnakeNamingStrategy (converts camelCase to snake_case)
 - **Caching**: Integrated with Redis for query caching
@@ -158,7 +233,7 @@ Always use path aliases for cross-module imports:
 - **postgres**: TimescaleDB on PostgreSQL 17, port 5432
 - **redis**: Redis 8.0-M03-alpine, port 6379
 - **adminer**: Database admin UI, port 8080
-- **api**: NestJS API application, port 3002
+- **api** (commented out): NestJS API application, port 3002 - run locally with npm
 
 ### Running the Project
 
@@ -172,6 +247,9 @@ npm install
 # Start API in watch mode
 npm run start:api
 
+# Start Consumer in watch mode (별도 터미널에서 실행)
+npm run start:consumer
+
 # Build project
 npm run build
 
@@ -180,6 +258,9 @@ npm run format
 
 # Run tests
 npm run test
+
+# Lint and fix
+npm run lint:fix
 ```
 
 ### Environment Configuration
@@ -199,6 +280,9 @@ POSTGRES_DATABASE=protopie
 REDIS_HOST=localhost
 REDIS_PORT=6379
 REDIS_DB=0
+
+JWT_ACCESS_SECRET=your-access-secret-key
+JWT_REFRESH_SECRET=your-refresh-secret-key
 ```
 
 ## Code Style Conventions
