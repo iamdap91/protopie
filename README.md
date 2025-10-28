@@ -6,12 +6,74 @@
 
 이 프로젝트는 NestJS 모노레포로 구성되어 있으며, 애플리케이션과 라이브러리가 분리되어 있습니다.
 
+![img.png](docs/img.png)
+
+```mermaid
+graph TB
+    subgraph "Docker Network: network"
+        subgraph "Infrastructure Services"
+            Redis[Redis<br/>redis:8.0-M03-alpine<br/>Port: 6379]
+            Postgres[PostgreSQL<br/>timescaledb:latest-pg17<br/>Port: 5432<br/>SHM: 2048mb]
+            Adminer[Adminer<br/>Database Admin UI<br/>Port: 8080]
+        end
+        
+        subgraph "Application Services"
+            API[API Service<br/>protopie-api<br/>Port: 3000<br/>NestJS REST API]
+            Consumer[Consumer Service<br/>protopie-consumer<br/>BullMQ Worker]
+        end
+    end
+    
+    subgraph "External Environment"
+        EnvFile[.env.container<br/>Environment Variables]
+        Dockerfile[tools/Dockerfile<br/>Build Context]
+    end
+    
+    %% Dependencies
+    Adminer -.->|depends_on| Postgres
+    API -.->|depends_on| Postgres
+    API -.->|depends_on| Redis
+    Consumer -.->|depends_on| Postgres
+    Consumer -.->|depends_on| Redis
+    
+    %% Environment Configuration
+    EnvFile -->|env_file| Postgres
+    EnvFile -->|env_file| API
+    EnvFile -->|env_file| Consumer
+    
+    %% Build Configuration
+    Dockerfile -->|build| API
+    Dockerfile -->|build| Consumer
+    
+    %% Data Flow
+    API -->|TypeORM| Postgres
+    API -->|Cache/Session| Redis
+    Consumer -->|TypeORM| Postgres
+    Consumer -->|BullMQ Queue| Redis
+    Adminer -->|Admin UI| Postgres
+    
+    %% Port Exposure
+    Client[Client/Browser] -->|:3000| API
+    Client -->|:8080| Adminer
+    Client -->|:6379| Redis
+    Client -->|:5432| Postgres
+    
+    style Redis fill:#DC382D
+    style Postgres fill:#336791
+    style Adminer fill:#34495E
+    style API fill:#E0234E
+    style Consumer fill:#E0234E
+    style EnvFile fill:#F39C12
+    style Dockerfile fill:#2496ED
+
+
+```
+
 ## 실행
 ```bash
 $ docker-compose up -d
 ```
 
-## AI 프롬프트 
+## 사용한 AI 프롬프트 
 ```text
 scrutinize this project and fill in copilot-instructions.md
 instruction must be in english
@@ -29,6 +91,11 @@ update copilot-instructions.md based on project structure.
 (템플릿격 테스트코드 작성 후)
 위의 통합테스트를 참고해서 *.service.spec.ts 의 (통합)테스트를 작성해.
 ```
+
+```text
+mermaid 다이어그램으로 아키텍처 도표를 작성해
+```
+
 
 ## DDL
 ```
