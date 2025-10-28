@@ -34,6 +34,18 @@ scrutinize this project and fill in copilot-instructions.md
 instruction must be in english
 ```
 
+```text
+update copilot-instructions.md based on project structure. 
+```
+
+```text
+*.service.spec 의 통합테이스 테스트케이스를 목록으로 뽑아.
+```
+
+```text
+(템플릿격 테스트코드 작성 후)
+위의 통합테스트를 참고해서 *.service.spec.ts 의 (통합)테스트를 작성해.
+```
 
 ## DDL
 ```
