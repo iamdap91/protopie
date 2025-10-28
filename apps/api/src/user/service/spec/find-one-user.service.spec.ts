@@ -60,6 +60,7 @@ describe('FindOneUserService', () => {
 
       expect(userRepository.findOneById).toHaveBeenCalledWith(userId);
       expect(result).toBeInstanceOf(UserResponse);
+      expect(result.id).toBe(mockUser.id);
       expect(result.email).toBe(mockUser.email);
       expect(result.name).toBe(mockUser.name);
       expect(result.role).toBe(mockUser.role);
@@ -79,6 +80,7 @@ describe('FindOneUserService', () => {
 
       expect(userRepository.findOneById).toHaveBeenCalledWith(userId);
       expect(result).toBeInstanceOf(UserResponse);
+      expect(result.id).toBe(mockUser.id);
       expect(result.email).toBe(mockUser.email);
     });
 
