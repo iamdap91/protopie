@@ -38,7 +38,7 @@ export class UserController {
     body: UpdateUserBody,
     @CurrentUser() user: JwtPayload,
   ) {
-    await this.updateUserService.exec(+userId, body);
+    await this.updateUserService.exec(+userId, body, user);
   }
 
   @Get('')
