@@ -69,9 +69,17 @@ graph TB
 ```
 
 ## 실행
+### 컨테이너
 ```bash
 $ docker-compose up -d
 ```
+
+### 로컬
+```bash
+$ npm run start:api
+$ npm run start:consumer
+```
+
 
 ## 사용한 AI 프롬프트 
 ```text
