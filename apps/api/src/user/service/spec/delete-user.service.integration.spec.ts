@@ -79,7 +79,7 @@ describe('DeleteUserService Integration Test', () => {
     jest.clearAllMocks();
   });
 
-  describe('exec - 실제 데이터베이스 연동', () => {
+  describe('exec', () => {
     let adminUser: User;
     let testUser: User;
     let otherUser: User;
