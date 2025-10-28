@@ -1,3 +1,4 @@
+import { InjectQueue } from '@nestjs/bull';
 import {
   ForbiddenException,
   Injectable,
@@ -5,12 +6,18 @@ import {
 } from '@nestjs/common';
 
 import { USER_ROLE, UserRepository } from '@libs/infra/postgres';
+import { QUEUE_NAME } from '@libs/shared/config';
+import { Queue } from 'bull';
 
 import { JwtPayload } from '../../components/auth';
 
 @Injectable()
 export class DeleteUserService {
-  constructor(private readonly repo: UserRepository) {}
+  constructor(
+    @InjectQueue(QUEUE_NAME.REMOVE_USER)
+    private readonly queue: Queue,
+    private readonly repo: UserRepository,
+  ) {}
 
   async exec(userId: number, currentUser: JwtPayload) {
     if (
@@ -25,7 +32,8 @@ export class DeleteUserService {
       throw new NotFoundException('유저 정보가 존재하지 않습니다.');
     }
 
-    await this.repo.deleteOneById(userId);
-    // @todo 큐에 메시지 던지기
+    await this.repo.deleteOneById(userId).then(() => {
+      this.queue.add({ userId });
+    });
   }
 }

@@ -15,6 +15,6 @@ export class RemoveUserConsumer extends BaseConsumer {
 
   @Process({ concurrency: 1 })
   async exec({ data }: Job<{ userId: number }>) {
-    Logger.log({ data });
+    Logger.log(`on delete user: ${data.userId}`);
   }
 }

@@ -9,7 +9,7 @@ import { JwtPayload } from './interface';
 export class JwtService {
   private readonly accessTokenSecret: string;
   private readonly refreshTokenSecret: string;
-  private readonly accessTokenExpiresIn = '15m';
+  private readonly accessTokenExpiresIn = '1d';
   private readonly refreshTokenExpiresIn = '7d';
 
   constructor(private readonly configService: CommonConfigService) {
