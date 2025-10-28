@@ -16,3 +16,7 @@ export enum DB_NAME {
 export enum REDIS_NAME {
   PROTOPIE = 'PROTOPIE',
 }
+
+export enum QUEUE_NAME {
+  REMOVE_USER = 'REMOVE_USER',
+}
