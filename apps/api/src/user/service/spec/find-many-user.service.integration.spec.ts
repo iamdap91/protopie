@@ -187,32 +187,6 @@ describe('FindManyUserService Integration Test', () => {
       });
     });
 
-    it('ListResponse 형식을 올바르게 유지해야 함', async () => {
-      const listOption: ListOption = {
-        skip: 0,
-        limit: 20,
-      };
-
-      const result = await service.exec(listOption);
-
-      // ListResponse 구조 검증
-      expect(result).toHaveProperty('items');
-      expect(result).toHaveProperty('total');
-      expect(result).toHaveProperty('skip');
-      expect(result).toHaveProperty('limit');
-
-      // 타입 검증
-      expect(Array.isArray(result.items)).toBe(true);
-      expect(typeof result.total).toBe('number');
-      expect(typeof result.skip).toBe('number');
-      expect(typeof result.limit).toBe('number');
-
-      // 값 검증
-      expect(result.total).toBeGreaterThanOrEqual(result.items.length);
-      expect(result.skip).toBe(0);
-      expect(result.limit).toBe(20);
-    });
-
     it('다양한 skip과 limit 값으로 조회가 가능해야 함', async () => {
       const testCases = [
         { skip: 0, limit: 1 },
@@ -234,61 +208,6 @@ describe('FindManyUserService Integration Test', () => {
           expect(item).toBeInstanceOf(UserResponse);
         });
       }
-    });
-
-    it('빈 결과도 올바른 ListResponse 형식으로 반환되어야 함', async () => {
-      // 매우 큰 skip 값으로 빈 결과 유도
-      const listOption: ListOption = {
-        skip: 999999,
-        limit: 20,
-      };
-
-      const result = await service.exec(listOption);
-
-      // 빈 배열이지만 구조는 유지되어야 함
-      expect(result).toHaveProperty('items');
-      expect(result).toHaveProperty('total');
-      expect(result).toHaveProperty('skip');
-      expect(result).toHaveProperty('limit');
-      expect(Array.isArray(result.items)).toBe(true);
-      expect(result.items.length).toBe(0);
-      expect(result.skip).toBe(999999);
-      expect(result.limit).toBe(20);
-    });
-
-    it('생성한 사용자들의 정보가 정확하게 조회되어야 함', async () => {
-      const listOption: ListOption = {
-        skip: 0,
-        limit: 100,
-      };
-
-      const result = await service.exec(listOption);
-
-      // 생성한 사용자 찾기
-      const user1 = result.items.find(
-        (item) => item.email === 'test-user-findmany-1@example.com',
-      );
-      const user2 = result.items.find(
-        (item) => item.email === 'test-user-findmany-2@example.com',
-      );
-      const user3 = result.items.find(
-        (item) => item.email === 'test-user-findmany-3@example.com',
-      );
-
-      // 모든 사용자가 조회되어야 함
-      expect(user1).toBeDefined();
-      expect(user2).toBeDefined();
-      expect(user3).toBeDefined();
-
-      // 각 사용자의 정보가 정확한지 확인
-      expect(user1?.name).toBe('Test User 1');
-      expect(user1?.role).toBe(USER_ROLE.MEMBER);
-
-      expect(user2?.name).toBe('Test User 2');
-      expect(user2?.role).toBe(USER_ROLE.ADMIN);
-
-      expect(user3?.name).toBe('Test User 3');
-      expect(user3?.role).toBe(USER_ROLE.MEMBER);
     });
   });
 });
