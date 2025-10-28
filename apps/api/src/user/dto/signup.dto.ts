@@ -5,6 +5,7 @@ import {
   IsEmail,
   IsEnum,
   IsNotEmpty,
+  IsOptional,
   IsString,
   MinLength,
 } from 'class-validator';
@@ -20,6 +21,11 @@ export class SignUpBody {
   @IsNotEmpty()
   @MinLength(8)
   password: string;
+
+  @ApiProperty({ example: 'user_name' })
+  @IsString()
+  @IsOptional()
+  name?: string;
 
   @ApiProperty({ example: 'ADMIN', default: 'MEMBER', enum: USER_ROLE })
   @IsEnum(USER_ROLE)

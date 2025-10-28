@@ -8,6 +8,9 @@ export class UserResponse {
   @Expose()
   role: USER_ROLE;
 
+  @Expose()
+  name?: string;
+
   static fromEntity(entity: User) {
     return plainToInstance(UserResponse, entity, {
       excludeExtraneousValues: true,

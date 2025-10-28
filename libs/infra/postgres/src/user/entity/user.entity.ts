@@ -15,6 +15,9 @@ export class User extends BaseEntity {
   @Column({ type: 'varchar', length: 20, enum: USER_ROLE })
   role: USER_ROLE;
 
+  @Column({ type: 'varchar', length: 20, nullable: true })
+  name: string;
+
   static create(param: Partial<User>): User {
     return plainToInstance(User, param);
   }
