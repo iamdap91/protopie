@@ -1,4 +1,12 @@
-import { Controller, Delete, Get, Param, Put, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Put,
+  Query,
+} from '@nestjs/common';
 import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { USER_ROLE } from '@libs/infra/postgres';
@@ -25,6 +33,7 @@ export class UserController {
   ) {}
 
   @Delete(':userId')
+  @Roles(USER_ROLE.ADMIN, USER_ROLE.MEMBER)
   async deleteOne(
     @Param('userId') userId: string,
     @CurrentUser() user: JwtPayload,
@@ -33,9 +42,10 @@ export class UserController {
   }
 
   @Put(':userId')
+  @Roles(USER_ROLE.ADMIN, USER_ROLE.MEMBER)
   async updateOne(
     @Param('userId') userId: string,
-    body: UpdateUserBody,
+    @Body() body: UpdateUserBody,
     @CurrentUser() user: JwtPayload,
   ) {
     await this.updateUserService.exec(+userId, body, user);
@@ -50,11 +60,11 @@ export class UserController {
   }
 
   @Get(':userId')
+  @Roles(USER_ROLE.ADMIN, USER_ROLE.MEMBER)
   async findOne(
     @Param('userId') userId: string,
     @CurrentUser() user: JwtPayload,
   ): Promise<UserResponse> {
-    console.log(user);
-    return await this.findOneUserService.exec(+userId);
+    return await this.findOneUserService.exec(+userId, user);
   }
 }
